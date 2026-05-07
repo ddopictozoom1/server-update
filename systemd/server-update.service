@@ -1,0 +1,13 @@
+[Unit]
+Description=Full server update (apt + Composer/Laravel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust the path below if you cloned the repo elsewhere
+ExecStart=/opt/server-update/update.sh
+StandardOutput=journal
+StandardError=journal
+# Prevent parallel runs triggered by concurrent timer firings
+RemainAfterExit=no

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run server-update every Sunday at 02:00
+
+[Timer]
+# Fire at 02:00 every Sunday
+OnCalendar=Sun *-*-* 02:00:00
+# If the system was off at the scheduled time, run as soon as it boots
+Persistent=true
+Unit=server-update.service
+
+[Install]
+WantedBy=timers.target
